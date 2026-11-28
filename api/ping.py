@@ -1,10 +1,13 @@
-import httpx
+import urllib.request
 from fastapi import FastAPI
 
 app = FastAPI()
 
 @app.get("/api/ping")
-async def ping():
-    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
-        r = await client.get("https://windzer007.alwaysdata.net/")
-        return {"status": r.status_code}
+def ping():
+    req = urllib.request.Request(
+        "https://windzer007.alwaysdata.net/",
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return {"status": response.status}
