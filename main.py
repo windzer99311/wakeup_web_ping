@@ -8,7 +8,7 @@ from fastapi import FastAPI
 
 TARGET_URL = "https://windzer007.alwaysdata.net/"
 INTERVAL_SECONDS = 60
-TIMEZONE = "UTC"  # any IANA name, e.g. "Europe/London"
+TIMEZONE = "Asia/Kolkata"  # UTC+5:30, any IANA name works
 TIME_FORMAT = "%d %b %Y, %I:%M:%S %p %Z"  # 04 Dec 2026, 05:11:35 AM UTC
 
 state = {
